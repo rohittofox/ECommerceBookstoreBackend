@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------------------
+# .gitignore for the BookStoreAPI solution (.NET 10, ASP.NET Core, EF Core, SQL Server)
+# ---------------------------------------------------------------------------
+
+# Build output (matches bin/ and obj/ at any depth: root F# project and src/BookStoreAPI)
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+publish/
+PublishScripts/
+*.publish.xml
+*.pubxml
+*.pubxml.user
+
+# Visual Studio / VS Code / Rider: user-specific IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.DotSettings.user
+
+# Build, test and analysis artifacts
+*.pdb
+*.cache
+*.log
+*.tmp
+*.temp
+*.binlog
+[Tt]est[Rr]esult*/
+*.trx
+coverage*.xml
+coverage*.json
+*.coverage
+*.coveragexml
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+.ionide/
+.fake/
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# Secrets and local configuration: never commit these
+secrets.json
+appsettings.Local.json
+appsettings.*.Local.json
+appsettings.Production.json
+appsettings.Staging.json
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.pem
+*.snk
+
+# Local database files (the app uses a SQL Server instance, so none should exist)
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
