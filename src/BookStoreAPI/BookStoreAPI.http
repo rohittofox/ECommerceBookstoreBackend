@@ -1,0 +1,90 @@
+@BookStoreAPI_HostAddress = http://localhost:5071
+
+### List books (default: page 1, 10 per page)
+GET {{BookStoreAPI_HostAddress}}/api/books
+Accept: application/json
+
+### Search by title
+GET {{BookStoreAPI_HostAddress}}/api/books?search=code
+
+### Filter by category
+GET {{BookStoreAPI_HostAddress}}/api/books?category=Fantasy
+
+### Search + category + pagination
+GET {{BookStoreAPI_HostAddress}}/api/books?category=Programming&pageNumber=1&pageSize=2
+
+### Get one book
+GET {{BookStoreAPI_HostAddress}}/api/books/1
+
+### Create a book (201)
+POST {{BookStoreAPI_HostAddress}}/api/books
+Content-Type: application/json
+
+{
+  "title": "Refactoring",
+  "author": "Martin Fowler",
+  "description": "Improving the design of existing code.",
+  "price": 42.00,
+  "stock": 15,
+  "category": "Programming"
+}
+
+### Update a book (204) - change the id to an existing book
+PUT {{BookStoreAPI_HostAddress}}/api/books/1
+Content-Type: application/json
+
+{
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "description": "A handbook of agile software craftsmanship.",
+  "price": 35.99,
+  "stock": 20,
+  "category": "Programming"
+}
+
+### Delete a book (204, 404, or 409 if it is part of an order)
+DELETE {{BookStoreAPI_HostAddress}}/api/books/9
+
+### Invalid: negative price and stock, empty title (400)
+POST {{BookStoreAPI_HostAddress}}/api/books
+Content-Type: application/json
+
+{
+  "title": "",
+  "author": "Someone",
+  "price": -5,
+  "stock": -1,
+  "category": "Test"
+}
+
+############################ ORDERS ############################
+
+### List orders (newest first). Optional: ?status=Pending&pageNumber=1&pageSize=10
+GET {{BookStoreAPI_HostAddress}}/api/orders
+
+### Filter by status
+GET {{BookStoreAPI_HostAddress}}/api/orders?status=Pending
+
+### Get one order with its books
+GET {{BookStoreAPI_HostAddress}}/api/orders/1
+
+### Place an order with two books (201). Prices and total are calculated by the server.
+POST {{BookStoreAPI_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Jane Doe",
+  "items": [
+    { "bookId": 1, "quantity": 2 },
+    { "bookId": 4, "quantity": 1 }
+  ]
+}
+
+### Update status: Pending -> Paid -> Shipped -> Delivered (204). Invalid change = 409.
+PATCH {{BookStoreAPI_HostAddress}}/api/orders/1/status
+Content-Type: application/json
+
+{ "status": "Paid" }
+
+### Cancel an order and restore stock (204). Shipped/Delivered/already cancelled = 409.
+DELETE {{BookStoreAPI_HostAddress}}/api/orders/1

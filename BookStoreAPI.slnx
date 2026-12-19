@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/FSharp-Archive/">
+    <Project Path="BookStoreAPI.fsproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/BookStoreAPI/BookStoreAPI.csproj" />
+  </Folder>
+</Solution>

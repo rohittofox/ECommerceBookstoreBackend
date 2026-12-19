@@ -1,0 +1,13 @@
+<Project>
+
+  <!--
+    The original F# project sits in the repository root, so by default it also picks up every
+    file under src/ (including the C# project's bin/ and obj/ output) as its own content.
+    During a solution rebuild that races with the C# build and fails with "Could not copy the file".
+    This keeps the F# project to its own files. It applies to .fsproj files only.
+  -->
+  <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.fsproj'">
+    <DefaultItemExcludes>$(DefaultItemExcludes);src/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+</Project>
